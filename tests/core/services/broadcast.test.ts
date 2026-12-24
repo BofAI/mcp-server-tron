@@ -1,3 +1,4 @@
+import { TronWeb } from "tronweb";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getTronWeb } from "../../../src/core/services/clients.js";
@@ -11,6 +12,35 @@ vi.mock("../../../src/core/services/clients.js", () => {
   return {
     getTronWeb: vi.fn(),
   };
+});
+
+describe("TronWeb JSON broadcast validation", () => {
+  function setupClient() {
+    const client = new TronWeb({ fullHost: "https://rpc.example" });
+    vi.mocked(getTronWeb).mockReturnValueOnce(client);
+    return vi.spyOn(client.fullNode, "request").mockResolvedValue({ result: true });
+  }
+
+  it.each([
+    { contract: [], error: /exactly one contract/ },
+    { contract: [{}, {}], error: /exactly one contract/ },
+    { contract: [{}], auths: [{}], error: /auths are not supported/ },
+  ])("rejects invalid raw data locally (case %#)", async ({ error, ...rawData }) => {
+    const request = setupClient();
+    const tx = { signature: ["00"], raw_data: rawData };
+    await expect(broadcastTransaction(tx, "nile")).rejects.toThrow(error);
+    expect(request).not.toHaveBeenCalled();
+  });
+
+  it.each([{}, { auths: null }, { auths: [] }])(
+    "forwards a single contract with empty or omitted auths (case %#)",
+    async (fields) => {
+      const request = setupClient();
+      const tx = { signature: ["00"], raw_data: { contract: [{}], ...fields } };
+      await expect(broadcastTransaction(tx, "nile")).resolves.toMatchObject({ result: true });
+      expect(request).toHaveBeenCalledWith("wallet/broadcasttransaction", tx, "post");
+    },
+  );
 });
 
 describe("services/broadcast", () => {
