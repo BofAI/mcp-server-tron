@@ -8,7 +8,7 @@ vi.mock("../../../src/core/services/clients.js", () => ({ getTronWeb: getClient 
 const ADDRESS = "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb";
 const OTHER_ADDRESS = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
 
-describe("contract reads with TronWeb 6.5.2", () => {
+describe("contract reads with TronWeb", () => {
   let client: TronWeb;
 
   beforeEach(() => {
