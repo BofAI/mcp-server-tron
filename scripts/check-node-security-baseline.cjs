@@ -8,14 +8,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const expectedEngine = ">=22.23.4 <23 || >=24.22.1 <25";
+const expectedEngine = ">=22.24.0 <23 || >=24.24.0 <25";
 const expectedImages = [
-  "node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4",
-  "gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121",
+  "node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6",
+  "gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe",
 ];
 const minimumVersions = new Map([
-  [22, [22, 23, 4]],
-  [24, [24, 22, 1]],
+  [22, [22, 24, 0]],
+  [24, [24, 24, 0]],
 ]);
 const errors = [];
 
@@ -58,7 +58,7 @@ for (const [index, image] of expectedImages.entries()) {
 }
 
 const ciWorkflow = read(".github/workflows/ci.yml");
-for (const version of ["22.23.4", "24.22.1"]) {
+for (const version of ["22.24.0", "24.24.0"]) {
   if (!ciWorkflow.includes(`"${version}"`)) {
     errors.push(`CI matrix must test Node.js ${version}`);
   }
@@ -71,8 +71,8 @@ if (
 }
 
 const releaseWorkflow = read(".github/workflows/release-publish.yml");
-if (!releaseWorkflow.includes('node-version: "24.22.1"')) {
-  errors.push("npm release workflow must use Node.js 24.22.1");
+if (!releaseWorkflow.includes('node-version: "24.24.0"')) {
+  errors.push("npm release workflow must use Node.js 24.24.0");
 }
 
 if (process.argv.includes("--runtime")) {

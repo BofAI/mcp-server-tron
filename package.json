@@ -3,7 +3,7 @@
   "mcpName": "io.github.bankofai/mcp-server-tron",
   "module": "build/index.js",
   "type": "module",
-  "version": "1.1.11",
+  "version": "1.1.12",
   "description": "MCP server for TRON blockchain. Supports TRX/TRC20 transfers, smart contracts, and AI prompts.",
   "bin": {
     "mcp-server-tron": "./bin/cli.js"
@@ -60,18 +60,19 @@
     "@scure/bip32": "^2.0.1",
     "@scure/bip39": "^2.0.1",
     "express": "^4.22.3",
-    "tronweb": "6.5.2",
+    "tronweb": "6.5.3",
     "zod": "^4.6.7"
   },
   "overrides": {
+    "ws": "^8.23.0",
     "@bankofai/agent-wallet": {
       "zod": "$zod"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.7"
     },
     "tronweb": {
-      "axios": "^1.21.0"
+      "axios": "^1.21.1"
     }
   },
   "keywords": [
@@ -89,7 +90,7 @@
   "author": "bankofai <support@bankofai.io>",
   "license": "MIT",
   "engines": {
-    "node": ">=22.23.4 <23 || >=24.22.1 <25"
+    "node": ">=22.24.0 <23 || >=24.24.0 <25"
   },
   "repository": {
     "type": "git",
