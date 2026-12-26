@@ -819,7 +819,7 @@ describe("TRON Tools Unit Tests", () => {
       (services.estimateEnergy as any).mockResolvedValue({
         energyUsed: 1000,
         energyPenalty: 100,
-        totalEnergy: 1100,
+        totalEnergy: 1000,
       });
 
       const params = {
@@ -839,7 +839,7 @@ describe("TRON Tools Unit Tests", () => {
         "mainnet",
       );
       const content = JSON.parse(result.content[0].text);
-      expect(content.totalEnergy).toBe(1100);
+      expect(content.totalEnergy).toBe(1000);
     });
   });
 
