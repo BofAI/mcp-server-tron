@@ -627,8 +627,9 @@ export async function estimateEnergy(
     if (result && result.result && result.result.result) {
       return {
         energyUsed: result.energy_used || 0,
+        // Part of energyUsed: the surcharge of the dynamic energy model. Do not add it again.
         energyPenalty: result.energy_penalty || 0,
-        totalEnergy: (result.energy_used || 0) + (result.energy_penalty || 0),
+        totalEnergy: result.energy_used || 0,
       };
     } else {
       const errorMsg =

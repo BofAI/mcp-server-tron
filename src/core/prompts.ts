@@ -82,7 +82,16 @@ Before executing any transfer:
        : `- Call \`get_token_balance\` with tokenAddress=${tokenAddress} to verify balance`
    }
 3. **Resource Analysis**: Call \`get_chain_parameters\` to assess current network costs (Energy/Bandwidth)
-
+${
+  tokenType === "trx"
+    ? ""
+    : `4. **Fee Check**:
+   - Call \`fetch_contract_abi\` with contractAddress=${tokenAddress}, then \`estimate_energy\` with address=${tokenAddress}, that ABI, functionName="transfer", args=[recipient, raw amount] and ownerAddress set to the sender. The result depends on the recipient: a USDT transfer to an address that holds no USDT needs about twice the energy
+   - Call \`get_account_resource\` for the sender. Energy that is missing is paid by burning TRX: missing energy x energy price
+   - Call \`get_balance\` to verify that the sender has enough TRX for this. Without it the transfer fails with OUT_OF_ENERGY and still costs a fee
+   - If the user gets energy by staking or from another account instead, call \`get_account_resource\` again and send only after the energy has arrived
+`
+}
 ## Execution Steps
 ${
   tokenType === "trx"
@@ -94,7 +103,7 @@ ${
 5. Call \`get_transaction_info\` to confirm completion
 `
     : `
-1. Summarize: sender, recipient, token, amount
+1. Summarize: sender, recipient, token, amount, and TRX that will be burned
 2. Request confirmation
 3. Call \`transfer_trc20\` with tokenAddress, recipient, amount
 4. Wait for confirmation with \`get_transaction_info\`
